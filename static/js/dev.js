@@ -141,6 +141,7 @@ const SCREENS = [
   { key: 'reveal_wrong', label: 'Classic: answer, wrong', only: 'player', msgs: [question, { ...reveal, you: { answered: true, correct: false, delta: 0, score: 2830, rank: 3, streak: 0 } }] },
   { key: 'reveal_slow', label: 'Classic: answer, too slow', only: 'player', msgs: [question, { ...reveal, you: { answered: false, correct: false, delta: 0, score: 2830, rank: 3, streak: 0 } }] },
   { key: 'round_end', label: 'Round end: standings', msgs: [{ type: 'round_end', ...rnd, scores }] },
+  { key: 'round_skipped', label: 'Round end: skipped', msgs: [{ type: 'round_end', ...rnd, scores, skipped: true }] },
   { key: 'final', label: 'Game over: scores and awards', msgs: [{ type: 'scores', scores, final: true, questions: 15, awards: [
     { key: 'speed_demon', icon: '⚡', title: 'Speed demon', text: 'Ania answered in 1.2 s. Did she even read it?', player: PLAYERS[0] },
     { key: 'on_fire', icon: '🔥', title: 'On fire', text: 'Kamil got 5 in a row.', player: PLAYERS[1] },

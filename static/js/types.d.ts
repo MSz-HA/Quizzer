@@ -119,7 +119,7 @@ export type InkMsg = { type: 'ink'; s: number; c: number; p: [number, number][] 
 /** Draw rounds: the whole drawing, after an undo or clear and to a screen that reconnects */
 export type StrokesMsg = { type: 'strokes'; strokes: Stroke[] };
 /** Standings between rounds; the next round starts when a player holds Continue */
-export type RoundEndMsg = RoundInfo & { type: 'round_end'; scores: Score[] };
+export type RoundEndMsg = RoundInfo & { type: 'round_end'; scores: Score[]; skipped?: boolean };
 /** `questions` is how many were asked in the whole game */
 export type ScoresMsg = { type: 'scores'; scores: Score[]; final: boolean; questions: number; awards?: Award[] };
 export type ErrorMsg = { type: 'error'; message: string };

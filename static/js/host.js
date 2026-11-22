@@ -143,8 +143,8 @@ function roundEnd(m) {
     <span class="rk">${i + 1}</span><span class="av">${avatar(s, 52)}${streak(s.streak)}</span><span class="nm">${esc(s.name)}</span>
     <span class="sc">${num(s.score)}</span></div>`).join('');
   app.innerHTML = `<div class="col center" style="justify-content:flex-start;gap:24px">
-    <h1 class="huge">${t('round_done', { n: m.round })}</h1>
-    <p class="muted big">${t('next_round', { n: m.round + 1, total: m.rounds })}</p>
+    <h1 class="huge">${t(m.skipped ? 'round_skipped' : 'round_done', { n: m.round })}</h1>
+    <p class="muted big">${m.skipped ? `${t('skip_why')}<br>` : ''}${t('next_round', { n: m.round + 1, total: m.rounds })}</p>
     <div class="standings">${rows}</div>
     <p class="muted">${t('hold_tv')}</p></div>`;
   prev = m.scores;
