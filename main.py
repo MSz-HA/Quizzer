@@ -58,7 +58,7 @@ POWERS = (*ATTACKS, "double", "bet")
 POWER_FIT = {**{k: POWERS for k in ("classic", "odd", "order", "sort", "compare", "about")},
              "truefalse": ("freeze", "bombs", "double", "bet"), "number": ("double", "bet"), "draw": ()}
 DEAL_SECONDS = 20
-MIX_CHANCE = .15
+MIX_CHANCE = .06
 
 # Values the host can pick on the TV's setup screen (the .env defaults are always allowed too)
 OPTIONS = {
