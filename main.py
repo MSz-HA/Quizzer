@@ -356,8 +356,13 @@ PROMPTS = {
     "draw": ("words to draw in Pictionary",
              '"q" is a word or short phrase (max 30 chars) on the topic that a non-artist can draw in a minute: '
              "concrete things, animals, places, famous objects or actions, nothing abstract. \"decoys\" are 3 other "
-             "drawable words on the topic that would look similar in a quick sketch (like cat: lynx, fox, dog), so "
-             "guessers have to look at the details. The explanation is a fun fact about the word.",
+             "drawable words that fit the topic exactly as well as the answer: guessers know the topic, so someone "
+             "who can't see the drawing must not be able to tell which of the 4 is right. Never make decoys that "
+             "are variants of the answer from outside the topic (on volleyball, not \"basketball\" next to "
+             "\"volleyball\"); pick other things from the topic instead (on volleyball: net, whistle, knee pads, "
+             "scoreboard). Among those, prefer ones that could look alike in a quick sketch, but never ones that "
+             "can't be told apart in a drawing at all (like volleyball moves: block, spike, serve). No contrived "
+             'mash-ups like "X with Y". The explanation is a fun fact about the word.',
              obj(q=STR, decoys={"type": "array", "items": STR})),
 }
 
