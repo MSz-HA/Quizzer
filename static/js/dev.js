@@ -28,7 +28,7 @@ const by = [[PLAYERS[0]], [], [PLAYERS[2], PLAYERS[3]], []];
 /** @type {ServerMsg} */
 const categories = { type: 'categories', seconds: 90, players: 4 };
 /** @type {ServerMsg} */
-const sent = { type: 'cats', list: cats.slice(0, 3), submitted: 3, players: 4 };
+const sent = { type: 'cats', list: [...cats.slice(0, 2), null], submitted: 3, players: 4 };
 /** @type {QuestionMsg} */
 const question = { type: 'question', ...rnd, n: 3, total: 5, category: cats[0], text: 'Which planet has the most known moons?',
   options: ['Jupiter', 'Saturn', 'Uranus', 'Neptune'], unit: '', seconds: 60, lock: 0.6 };

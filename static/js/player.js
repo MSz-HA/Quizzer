@@ -543,7 +543,7 @@ function on(m) {
         <p class="muted" style="font-size:19px">${m.skipped ? `${t('skip_why')}<br>` : ''}${i < 0 ? '' : `${t('standing', { rank: i + 1, score: num(m.scores[i].score) })}<br>`}${t('next_round', { n: m.round + 1, total: m.rounds })}</p>${holdBtn()}</div>`);
       break;
     }
-    case 'category_ok': catForm(`${t('cat_sent', { text: `<b>${esc(m.text)}</b>` })}<br>${t('cat_change')}`); break;
+    case 'category_ok': catForm(`${t('cat_sent', { text: `<b>${esc(m.text ?? t('surprise_chip'))}</b>` })}<br>${t('cat_change')}`); break;
     case 'generating':
       stopTimer();
       show(`<div class="center mid"><h1 class="title">${t('writing_q')}</h1>

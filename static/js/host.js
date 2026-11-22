@@ -345,7 +345,7 @@ function on(m) {
     case 'pick': stopTimer(); voteBoard(m); break;
     case 'written': $('writing')?.remove(); break;
     case 'cats': {
-      setHTML('cl', chips(m.list));
+      setHTML('cl', chips(m.list.map(c => c ?? t('surprise_chip'))));
       setText('cn', t('sent_n', { n: m.submitted, total: m.players }));
       const bar = $('cbar');
       if (bar) bar.style.width = m.submitted / Math.max(1, m.players) * 100 + '%';

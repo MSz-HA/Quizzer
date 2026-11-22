@@ -62,8 +62,8 @@ export type VoteMsg = RoundInfo & { type: 'vote'; options: string[]; by: Player[
 export type VotesMsg = { type: 'votes'; voted: number; players: number };
 /** Vote result: `counts[i]` votes for `options[i]`; `chosen` has the most, ties drawn at random */
 export type PickMsg = RoundInfo & { type: 'pick'; options: string[]; by: Player[][]; counts: number[]; chosen: string; total: number };
-export type CatsMsg = { type: 'cats'; list: string[]; submitted: number; players: number };
-export type CategoryOkMsg = { type: 'category_ok'; text: string };
+export type CatsMsg = { type: 'cats'; list: (string | null)[]; submitted: number; players: number };  // null: "Surprise me"
+export type CategoryOkMsg = { type: 'category_ok'; text: string | null };
 export type WrittenMsg = { type: 'written' };
 export type GeneratingMsg = RoundInfo & { type: 'generating'; categories: string[]; total: number };
 /** Questions are ready; the round starts when a player holds Continue */
