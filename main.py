@@ -108,9 +108,15 @@ ADULT_CATEGORIES = {
     ],
 }[LANG]
 # Added to Claude's prompts in 18+ games
-ADULT_TONE = ("This is an 18+ party for consenting adults: give everything a cheeky, flirty, erotic tone, with "
-              "sexual innuendo and double meanings wherever they fit. Keep it witty rather than graphic, and never "
-              "involve minors or non-consent.")
+ADULT_PARTY = ("This is an 18+ party; the players are adults in their 30s and up, mostly in long-term "
+               "relationships.")
+ADULT_TONE = (ADULT_PARTY + " Only if the topic itself is about sex, flirting, love, the body or another adult or "
+              "taboo theme, give it a cheeky, flirty, erotic tone with innuendo and double meanings. Any other topic "
+              "is an ordinary one: write it plainly, never force innuendo into it. Keep it witty rather than "
+              "graphic, and never involve minors or non-consent.")
+ADULT_NAMES = (ADULT_PARTY + " Name the suggestions plainly, as the players meant them, without spicing up an "
+               "ordinary topic. The new quirky categories are where the adult themes go: sex, flirting, "
+               "relationships, taboos, with cheeky double meanings; witty rather than graphic.")
 
 # Player colours (all readable with dark text) and avatars to pick from
 COLORS = ("#FF8A80", "#5EEAD4", "#FFD166", "#93A8FF", "#F0A6FF", "#A7F3A0", "#FFB38A", "#7DD3FC")
@@ -562,7 +568,7 @@ async def tidy(texts, kinds):
                "whatever language the player used. If a suggestion describes a topic rather than naming it, name the "
                "topic. If it means the same as a known category, return that known name exactly. Suggestions with "
                "the same meaning must get the same name.\n" if texts else "")
-            + (ADULT_TONE + " That goes for the category names too.\n" if g.settings["adult"] else "")
+            + (ADULT_NAMES + "\n" if g.settings["adult"] else "")
             + ((("Then make" if texts else "Make") + f" up {extra} new quirky categories for the party (max 40 chars, "
                 f"in {LANGUAGE}): funny ones, names with more than one meaning, unexpected angles on everyday things. "
                 "They must differ from the known categories" + (" and the suggestions" if texts else "") + ". There "
