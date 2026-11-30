@@ -113,7 +113,18 @@
    {"q": "Your drunk-texting style?", "options": ["\"U up?\"", "A long love confession", "A cheeky selfie", "I never drunk text"]},
    {"q": "Which would you rather try?", "options": ["Skinny-dipping at night", "A night in a love hotel", "A sexy costume party", "Playing strangers at a bar"]},
    {"q": "What melts you instantly?", "options": ["A foreign accent", "Great dancing", "Guitar playing", "Making me laugh"]},
-   {"q": "How do you sleep after a hot night?", "options": ["Spooning", "Each on our own side", "Starfish, sorry", "Pillow talk till dawn"]}
+   {"q": "How do you sleep after a hot night?", "options": ["Spooning", "Each on our own side", "Starfish, sorry", "Pillow talk till dawn"]},
+   {"q": "Mile High Club: what's your status?", "options": ["Already a member", "On my bucket list", "That toilet is way too small", "Never ever"]},
+   {"q": "Wildest place you've had sex?", "options": ["A car", "A beach or a forest", "A changing room or a toilet", "The bed, and I'm happy with that"]},
+   {"q": "What's in your bedside drawer?", "options": ["A whole toy collection", "One trusty vibrator", "Handcuffs from some party", "A charger and hand cream"]},
+   {"q": "Favourite position?", "options": ["Missionary", "Riding on top", "Doggy style", "Spooning"]},
+   {"q": "In bed, you prefer to...", "options": ["Be in charge", "Give in", "Depends on the day", "Switch every round"]},
+   {"q": "A threesome?", "options": ["Been there", "Forever a fantasy", "Only as a joke", "Two is already a crowd"]},
+   {"q": "Porn: how often?", "options": ["Regularly", "Sometimes, together", "Rarely, in secret", "Never"]},
+   {"q": "Which fetish speaks to you?", "options": ["Feet", "Latex and leather", "Uniforms and costumes", "None, pure vanilla"]},
+   {"q": "Quickie or long foreplay?", "options": ["Quickie", "Long foreplay", "Depends how much time we have", "Foreplay all evening long"]},
+   {"q": "Longest bedroom marathon?", "options": ["Fifteen minutes, then sleep", "About an hour", "A whole afternoon", "A whole weekend"]},
+   {"q": "Filming or spicy photos as a couple?", "options": ["We have an archive", "Once, then deleted", "Just flirty selfies", "Never, too risky"]}
   ]
  },
  "pl": {
@@ -230,7 +241,18 @@
    {"q": "Co piszesz po pijaku?", "options": ["„Śpisz?”", "Długie wyznanie miłości", "Zalotne selfie", "Nigdy nie piszę po pijaku"]},
    {"q": "Czego chcesz spróbować?", "options": ["Nocnej kąpieli nago", "Nocy w love hotelu", "Imprezy w seksownych strojach", "Udawania obcych w barze"]},
    {"q": "Co cię od razu rozkleja?", "options": ["Obcy akcent", "Świetny taniec", "Gra na gitarze", "Rozśmieszanie mnie"]},
-   {"q": "Jak zasypiasz po gorącej nocy?", "options": ["Na łyżeczkę", "Każde po swojej stronie", "Jak rozgwiazda, sorry", "Gadamy do świtu"]}
+   {"q": "Jak zasypiasz po gorącej nocy?", "options": ["Na łyżeczkę", "Każde po swojej stronie", "Jak rozgwiazda, sorry", "Gadamy do świtu"]},
+   {"q": "Klub Mile High: jak u ciebie?", "options": ["Już jestem członkiem", "Na liście marzeń", "Za ciasna ta toaleta", "Nigdy w życiu"]},
+   {"q": "Najbardziej szalone miejsce na seks w twoim życiu?", "options": ["Samochód", "Plaża albo las", "Przebieralnia lub toaleta", "Łóżko, i dobrze mi z tym"]},
+   {"q": "Co jest w twojej szufladzie nocnej?", "options": ["Cała kolekcja gadżetów", "Jeden wierny wibrator", "Kajdanki z jakiejś imprezy", "Ładowarka i krem do rąk"]},
+   {"q": "Ulubiona pozycja?", "options": ["Na misjonarza", "Na jeźdźca", "Na pieska", "Na łyżeczkę"]},
+   {"q": "W łóżku wolisz...", "options": ["Dominować", "Się poddawać", "Zależy od dnia", "Zmieniać się co rundę"]},
+   {"q": "Trójkąt?", "options": ["Już było", "Fantazja na zawsze", "Tylko jako żart", "Dwie osoby to i tak tłum"]},
+   {"q": "Porno: jak często?", "options": ["Regularnie", "Czasem, razem", "Rzadko i po kryjomu", "Wcale"]},
+   {"q": "Który fetysz najbardziej do ciebie przemawia?", "options": ["Stopy", "Lateks i skóra", "Mundury i przebrania", "Żaden, czysta wanilia"]},
+   {"q": "Szybki numerek czy długa gra wstępna?", "options": ["Szybki numerek", "Długa gra wstępna", "Zależy, ile mamy czasu", "Gra wstępna przez cały wieczór"]},
+   {"q": "Najdłuższy maraton w łóżku?", "options": ["Kwadrans i spać", "Około godziny", "Całe popołudnie", "Cały weekend"]},
+   {"q": "Nagrywanie się albo pikantne zdjęcia we dwoje?", "options": ["Mamy archiwum", "Raz, potem usunięte", "Tylko zalotne selfie", "Nigdy, za duże ryzyko"]}
   ]
  }
 }

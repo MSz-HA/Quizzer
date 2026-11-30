@@ -111,15 +111,39 @@ ADULT_CATEGORIES = {
 ADULT_PARTY = ("This is an 18+ party; the players are adults in their 30s and up, mostly in long-term "
                "relationships.")
 ADULT_TONE = (ADULT_PARTY + " Only if the topic itself is about sex, flirting, love, the body or another adult or "
-              "taboo theme, go bold: frank, explicit adult humour about sex, kinks, sex toys, positions and "
-              "embarrassing bedroom stories, not just flirting. Prefer funny facts, history, pop culture and trivia "
-              "over medical terms. Any other topic is an ordinary one: write it plainly, "
-              "never force innuendo into it. Explicit words are fine, but no graphic descriptions of sex acts, and "
-              "never involve minors or non-consent.")
+              "taboo theme, go bold and kinky: frank, explicit adult humour about sex, kinks, BDSM, fetishes, sex "
+              "toys, positions and embarrassing bedroom stories, not just flirting. Take it from history, pop "
+              "culture, film, famous people, animals, customs around the world and records; at most one question "
+              "per set may be about medicine, anatomy or health. Name things plainly, without euphemisms: positions, "
+              "practices, fetishes, toys; each one is short trivia, not an erotic scene. The spirit, as examples only (never reuse them): "
+              "\"Which piercing goes through the glans and out of the urethra?\" (Prince Albert; wrong: Ampallang, "
+              "Apadravya, Frenum); \"What turns on someone with a cuckold fetish?\" (their partner having sex with "
+              "someone else); \"Which adult magazine did Larry Flynt found?\" (Hustler; wrong: Penthouse, Playboy, "
+              "Mayfair); \"In the traffic-light safeword system of BDSM, which colour means stop?\" (red); true or "
+              "false: \"The oldest known dildo is about 28,000 years old and made of stone\" (true), \"Napoleon's "
+              "penis was sold at auction\" (true); number: \"The Kinsey scale starts at 0, exclusively straight. "
+              "What is its top value?\" (6). On such a topic every question is about sex, kinks or erotica itself, "
+              "not just something the topic's words can also mean (a whip in an action film, a baseball bat, space "
+              "flight, world records in general). Vary the questions: history, famous people, films, numbers, not only "
+              "\"What is the fetish for X called?\", and never let the answer repeat words from the question (not "
+              "\"latex fetish\" for a question about latex). Skip paraphilias that involve people who haven't "
+              "agreed, like voyeurism, exhibitionism or frotteurism.Any other topic is an ordinary one: write it plainly, "
+              "never force innuendo into it. Never involve minors or non-consent (that "
+              "includes leaked sex tapes and nude photos).")
+ADULT_EXAMPLES = ("the Prince Albert piercing", "the cuckold fetish", "Larry Flynt and Hustler",
+                  "the BDSM traffic-light safewords", "the 28,000-year-old stone dildo", "Napoleon's penis",
+                  "the Kinsey scale")  # the facts in ADULT_TONE's examples, which Claude otherwise keeps reusing
 ADULT_NAMES = (ADULT_PARTY + " Name the suggestions plainly, as the players meant them, without spicing up an "
                "ordinary topic. The new quirky categories are where the adult themes go, and they can be bold, not "
-               "just flirty: sex, kinks, sex toys, taboos, embarrassing bedroom moments, with cheeky double "
-               "meanings.")
+               "just flirty: sex, kinks, BDSM, fetishes, sex toys, taboos, with cheeky double meanings. Give them "
+               "angles that lead to fun trivia rather than medicine: history, film and pop culture, famous people, "
+               "animals, customs around the world, records and scandals. Good ones: \"Dungeons and dominatrixes\", "
+               "\"Fetishes from A to Z\", \"Kama Sutra and friends\", \"Adult toys\", \"OnlyFans and the new era\", "
+               "\"Sex in history\", \"Orgies in history\", \"Sinful popes\", \"Brothels of the world\", \"The Mile High Club\"; "
+               "not \"Bedroom mishaps\", which leads to medicine. Every name is sexual through and through, with no "
+               "harmless half or word with an innocent reading that questions could escape into (not \"Records in "
+               "bed and beyond\", \"Whip, crop and feather\" or \"Erotic forbidden fruit\"). Make up new ones in that spirit rather than reusing "
+               "these. Never anything involving minors or non-consent.")
 
 # Player colours (all readable with dark text) and avatars to pick from
 COLORS = ("#FF8A80", "#5EEAD4", "#FFD166", "#93A8FF", "#F0A6FF", "#A7F3A0", "#FFB38A", "#7DD3FC")
@@ -143,6 +167,7 @@ class State:
                 "question_seconds": Q_SECONDS, "read_seconds": 5, "reveal_seconds": 7, "easy_share": 60, "speed_window": 8, "avatars": FEATURE_AVATARS, "adult": False, "powerups": True,
                 "types": ["random"] * max(OPTIONS["rounds"])}  # in memory only; types: each round's type (see TYPES)
     used = []         # categories already played this game
+    written = []      # texts of the questions Claude wrote this game, so later rounds don't repeat their facts
     log = []          # one entry per question this game, for the awards: {"cat", "q", "seconds", "res", "ranks", "kind",
                       # "answer", "unit", "subject", "detail"}; see reveal()
     fit = {}          # category.casefold() -> {kind: 1-3}, how well it fits each round type this game; see tidy()
@@ -406,8 +431,13 @@ async def gen_batch(cat, n, part, parts, kind):
                 if kind not in SPRINT_KINDS else "")
     what, rules, item = PROMPTS[kind]
     asked = banked(cat)
+    game = [q for q in g.written if q not in asked]
     seen = ("\nQuestions on this topic from earlier games. Don't repeat them, and don't ask about the same facts "
             "in other words:\n" + "\n".join(f"- {q}" for q in asked) if asked else "")
+    seen += ("\nAlready asked earlier in this game, on any topic. Don't repeat them, and don't ask about the same "
+             "facts in other words:\n" + "\n".join(f"- {q}" for q in game) if game else "")
+    seen += ("\nThe facts in the 18+ examples above are taken too, so don't ask about them: "
+             + ", ".join(ADULT_EXAMPLES) + "." if g.settings["adult"] else "")
     ask = n if kind in SPRINT_KINDS else n + (n + 1) // 2  # spares, for the ones Claude marks as not ok
     prompt = (
         f"Write {ask} {what} in {LANGUAGE}.\n"
@@ -425,7 +455,8 @@ async def gen_batch(cat, n, part, parts, kind):
     item = {**item, "properties": {**item["properties"], "explanation": STR, "ok": {"type": "boolean"}},
             "required": [*item["required"], "explanation", "ok"]}
     data = [d for d in await ask_list(prompt, item, "medium") if d.get("ok") is not False]  # Claude's own doubts
-    questions = [q for q in clean(data, cat, kind) if q["q"] not in asked][:n]
+    questions = [q for q in clean(data, cat, kind) if q["q"] not in asked and q["q"] not in g.written][:n]
+    g.written += [q["q"] for q in questions]
     save(questions)
     return questions
 
@@ -1165,6 +1196,7 @@ async def ask_about(rnd, questions):
 async def run_game():
     s = dict(g.settings)  # this game's settings
     g.phase, g.used, g.log, g.drawn, g.plays, g.booms = "running", [], [], {}, [], {}
+    g.written = []
     asked = 0
     # 1. Before the first round everyone suggests a category, once per game. Claude tidies them in one call
     g.cats, g.surprised, g.accepting = {}, set(), "category"
